@@ -1,0 +1,236 @@
+<style>
+#dvc-ac{--bg:#fff;--t:#17231a;--m:#526056;--l:#cfdcd1;--s:#eef6ef;--g:#2e7d32;max-width:900px;margin:0 auto;line-height:1.6}
+html.doridro-dark #dvc-ac{--bg:#1e1e1e;--t:#f2f5f2;--m:#b5c0b7;--l:#414b43;--s:#263228}
+#dvc-ac *{box-sizing:border-box;color:var(--t)!important}
+#dvc-ac div,#dvc-ac section{background:transparent!important}
+#dvc-ac .drop{border:2px dashed var(--g);border-radius:14px;padding:30px 14px;text-align:center;background:var(--s)!important}
+#dvc-ac .drop.over{border-style:solid}
+#dvc-ac button,#dvc-ac a.dl{font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;margin:4px 6px 4px 0;padding:11px 18px;border:2px solid var(--g);border-radius:8px;background:var(--bg)!important;cursor:pointer;display:inline-block;text-decoration:none}
+#dvc-ac button.pri,#dvc-ac a.dl,#dvc-ac button[aria-pressed=true]{background:#2e7d32!important;color:#fff!important}
+#dvc-ac button:disabled{opacity:.45;cursor:not-allowed}
+#dvc-ac .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:flex-end}
+#dvc-ac label{display:flex;flex-direction:column;font-weight:700;font-size:14px;flex:1;min-width:130px}
+#dvc-ac select,#dvc-ac input[type=number]{width:100%;padding:9px;border:1px solid var(--l)!important;border-radius:8px;background:var(--bg)!important;font-size:16px}
+#dvc-ac .item{border:1px solid var(--l);border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+#dvc-ac .bar{height:10px;border-radius:5px;background:var(--s)!important;margin:8px 0;overflow:hidden}
+#dvc-ac .bar div{height:100%;width:0;background:#2e7d32!important}
+#dvc-ac audio{width:100%;max-width:360px;display:block;margin:4px 0 10px}
+#dvc-ac small,#dvc-ac .m{color:var(--m)!important}
+#dvc-ac [hidden]{display:none!important}
+</style>
+<div id="dvc-ac">
+<p>Make MP3 and other audio files smaller, free. Your files are processed in your browser and are never uploaded.</p>
+<div class="drop" id="ac-drop">
+<p><strong>Drop audio or video files here</strong><br><small>MP3, WAV, M4A, AAC, FLAC, OGG, WebM, MP4, MOV</small></p>
+<button type="button" class="pri" id="ac-pick">Choose files</button>
+<input type="file" id="ac-file" multiple hidden accept="audio/*,video/*,.m4a,.mkv,.opus,.flac">
+</div>
+<div class="row" role="group" aria-label="Quality">
+<button type="button" data-k="48" aria-pressed="false">Voice 48 kbps</button>
+<button type="button" data-k="96" aria-pressed="true">Standard 96 kbps</button>
+<button type="button" data-k="160" aria-pressed="false">High 160 kbps</button>
+</div>
+<div class="row">
+<label>Bitrate (kbps)<select id="ac-br"></select></label>
+<label>Or target size (MB)<input type="number" id="ac-mb" min="0.1" step="0.1" placeholder="Off"></label>
+<button type="button" data-mb="10">10 MB</button>
+<button type="button" data-mb="25">25 MB</button>
+</div>
+<div class="row">
+<label>Channels<select id="ac-ch"><option value="0">Auto</option><option value="1">Mono</option><option value="2">Stereo</option></select></label>
+<label>Sample rate<select id="ac-sr"><option value="0">Auto</option><option value="48000">48 kHz</option><option value="44100">44.1 kHz</option><option value="32000">32 kHz</option><option value="22050">22.05 kHz</option></select></label>
+<label>Trim start (seconds)<input type="number" id="ac-a" min="0" step="0.1" placeholder="0"></label>
+<label>Trim end (seconds)<input type="number" id="ac-b" min="0" step="0.1" placeholder="End"></label>
+</div>
+<div class="row">
+<button type="button" class="pri" id="ac-go" disabled>Compress audio</button>
+<button type="button" id="ac-zip" hidden>Download all (ZIP)</button>
+<button type="button" id="ac-clear">Clear list</button>
+</div>
+<p id="ac-msg" role="status"></p>
+<div id="ac-list"></div>
+<div style="min-height:90px;text-align:center"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4520473816883729" data-ad-slot="8449032312" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+
+<h2>How to compress an MP3 or audio file</h2>
+<ol>
+<li>Choose one or more files, or drop them into the box.</li>
+<li>Pick a quality, or enter the largest size each file may be.</li>
+<li>Press Compress audio, listen to the result, then download the MP3.</li>
+</ol>
+<h2>Which setting should you use?</h2>
+<p>Use <strong>Voice</strong> for lectures, meetings and voice notes; it saves in mono. Use <strong>Standard</strong> for podcasts and everyday listening, and <strong>High</strong> for music. At a constant bitrate, one minute of audio takes about 0.36 MB at 48 kbps, 0.72 MB at 96 kbps and 1.2 MB at 160 kbps.</p>
+<h2>Questions and answers</h2>
+<h3>Is this audio compressor free?</h3><p>Yes. There is no sign-up, watermark or daily limit.</p>
+<h3>Are my files uploaded?</h3><p>No. Compression runs on your own device. The page itself loads its code and ads from the internet.</p>
+<h3>Does compression reduce quality?</h3><p>Yes, MP3 is lossy. A lower bitrate gives a smaller file with less detail, so start from the original recording when you can.</p>
+<h3>Why did my file fail?</h3><p>Your browser may not be able to read that format, or the file may be damaged or too large for your device's memory. Try an up-to-date Chrome, Edge, Firefox or Safari, ideally on a computer.</p>
+<h3>Can I compress a video?</h3><p>You can extract its sound as a small MP3. The picture is not kept.</p>
+<p><small>Built with <a href="https://mediabunny.dev" rel="noopener">Mediabunny</a> and the <a href="https://lame.sourceforge.io" rel="noopener">LAME</a> MP3 encoder (LGPL).</small></p>
+<p>More free tools: <a href="https://www.doridro.xyz/p/bijoy-unicode-converter.html">Bijoy to Unicode Converter</a> | <a href="https://www.doridro.xyz/p/unicode-to-bijoy.html">Unicode to Bijoy Converter</a> | <a href="https://www.doridro.xyz/p/tools.html">All Doridro Tools</a></p>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MP3 and Audio Compressor","url":"https://www.doridro.xyz/p/mp3-compressor.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online MP3 and audio compressor that runs in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this audio compressor free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no sign-up, watermark or daily limit."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Compression runs on your own device. The page itself loads its code and ads from the internet."}},{"@type":"Question","name":"Does compression reduce quality?","acceptedAnswer":{"@type":"Answer","text":"Yes, MP3 is lossy. A lower bitrate gives a smaller file with less detail, so start from the original recording when you can."}},{"@type":"Question","name":"Can I compress a video?","acceptedAnswer":{"@type":"Answer","text":"You can extract its sound as a small MP3. The picture is not kept."}}]}</script>
+<script>
+(function(){
+var CDN='https://cdn.jsdelivr.net/npm/',V='1.66.5';
+var RATES=[32,40,48,56,64,80,96,112,128,160,192,224,256,320];
+var $=function(i){return document.getElementById('ac-'+i);};
+var root=document.getElementById('dvc-ac'),items=[],busy=false,current=null,stopAll=false,lib=null;
+RATES.forEach(function(r){$('br').add(new Option(r,r,r===96,r===96));});
+function size(n){return n<1e6?(n/1e3).toFixed(0)+' KB':(n/1e6).toFixed(2)+' MB';}
+function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+function refresh(){
+  $('go').disabled=busy||!items.length;$('clear').disabled=busy;
+  $('zip').hidden=busy||items.filter(function(i){return i.out;}).length<2;
+}
+function add(files){
+  Array.prototype.forEach.call(files,function(f){
+    var it={file:f,urls:[]},box=el('div','','item');
+    it.box=box;it.status=el('div',size(f.size),'m');
+    it.bar=el('div','','bar');it.fill=el('div');it.bar.appendChild(it.fill);it.bar.hidden=true;
+    it.result=el('div');
+    var src=el('audio');src.controls=true;src.preload='none';src.src=url(it,f);
+    var rm=el('button','Remove');rm.type='button';
+    rm.onclick=function(){
+      if(current&&current.it===it){it.cancel=true;if(current.conv)current.conv.cancel();}
+      drop(it);
+    };
+    box.append(el('strong',f.name),it.status,src,it.bar,it.result,rm);
+    $('list').appendChild(box);items.push(it);
+  });
+  refresh();
+}
+function url(it,blob){var u=URL.createObjectURL(blob);it.urls.push(u);return u;}
+function drop(it){it.gone=true;it.urls.forEach(URL.revokeObjectURL);it.box.remove();items=items.filter(function(x){return x!==it;});refresh();}
+function load(){
+  if(!lib)lib=import(CDN+'mediabunny@'+V+'/dist/bundles/mediabunny.min.mjs').then(function(M){
+    window.Mediabunny=M;
+    return new Promise(function(ok,no){
+      var s=document.createElement('script');
+      s.src=CDN+'@mediabunny/mp3-encoder@'+V+'/dist/bundles/mediabunny-mp3-encoder.min.js';
+      s.onload=function(){window.MediabunnyMp3Encoder.registerMp3Encoder();ok(M);};
+      s.onerror=no;document.head.appendChild(s);
+    });
+  }).catch(function(){lib=null;throw new Error('Could not load the compressor. Check your connection and try again.');});
+  return lib;
+}
+async function toWav(file){
+  if(file.size>150e6)throw new Error('This file is too large for your browser. Try Chrome on a computer.');
+  var ctx=new (window.AudioContext||window.webkitAudioContext)(),a;
+  try{a=await ctx.decodeAudioData(await file.arrayBuffer());}
+  catch(e){throw new Error('Your browser cannot read this audio format.');}
+  finally{ctx.close();}
+  var ch=Math.min(a.numberOfChannels,2),len=a.length*ch*2,v=new DataView(new ArrayBuffer(44+len));
+  function str(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+  str(0,'RIFF');v.setUint32(4,36+len,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);
+  v.setUint16(22,ch,true);v.setUint32(24,a.sampleRate,true);v.setUint32(28,a.sampleRate*ch*2,true);
+  v.setUint16(32,ch*2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,len,true);
+  for(var c=0;c<ch;c++){var d=a.getChannelData(c);for(var i=0;i<d.length;i++)v.setInt16(44+(i*ch+c)*2,Math.max(-1,Math.min(1,d[i]))*32767,true);}
+  return new Blob([v],{type:'audio/wav'});
+}
+async function encode(M,blob,it,o){
+  var input=new M.Input({source:new M.BlobSource(blob),formats:M.ALL_FORMATS});
+  try{
+    var track=await input.getPrimaryAudioTrack();
+    if(!track)throw new Error('No audio found in this file.');
+    var dur=await input.computeDuration([track]);
+    var start=o.a,end=o.b?Math.min(o.b,dur):dur;
+    if(start>=end)throw new Error('Trim times are outside this recording ('+dur.toFixed(1)+' s).');
+    var srcCh=await track.getNumberOfChannels();
+    var ch=o.ch||Math.min(srcCh,2),br=o.br;
+    if(!o.mb&&br===48&&!o.ch)ch=1;
+    if(o.mb){
+      var max=o.mb*8000*0.97/(end-start);
+      if(!o.ch&&max<64)ch=1;
+      var fit=RATES.filter(function(r){return r<=max&&r>=(ch===2?64:32);});
+      if(!fit.length)throw new Error('This recording cannot fit in '+o.mb+' MB. Use a bigger target, Mono, or trim it.');
+      br=fit.pop();
+    }
+    var sr=o.sr||(br<=48?22050:44100);
+    if(sr<32000)br=Math.min(br,160);
+    var output=new M.Output({format:new M.Mp3OutputFormat(),target:new M.BufferTarget()});
+    var conv=await M.Conversion.init({input:input,output:output,tracks:'primary',video:{discard:true},
+      audio:{numberOfChannels:ch,sampleRate:sr,bitrate:br*1000,bitrateMode:'constant',forceTranscode:true},
+      trim:{start:start,end:end},showWarnings:false});
+    if(!conv.isValid)throw new Error('decode');
+    current.conv=conv;
+    if(it.cancel)throw new Error('Cancelled');
+    conv.onProgress=function(p){it.fill.style.width=Math.round(p*100)+'%';it.status.textContent='Compressing '+Math.round(p*100)+'%';};
+    await conv.execute();
+    return {blob:new Blob([output.target.buffer],{type:'audio/mpeg'}),br:br,ch:ch};
+  }finally{input.dispose();}
+}
+async function compress(M,it,o){
+  current={it:it};it.cancel=false;it.out=null;it.result.textContent='';it.bar.hidden=false;it.fill.style.width='0';
+  it.status.textContent='Preparing';
+  var stop=el('button','Cancel');stop.type='button';
+  stop.onclick=function(){it.cancel=true;stopAll=true;if(current.conv)current.conv.cancel();};
+  it.result.appendChild(stop);
+  try{
+    var r;
+    try{r=await encode(M,it.file,it,o);}
+    catch(e){
+      if(it.cancel||/No audio|Trim times|cannot fit/.test(e.message))throw e;
+      it.status.textContent='Trying another decoder';
+      r=await encode(M,await toWav(it.file),it,o);
+    }
+    if(it.gone)return;
+    it.out=r.blob;it.name=it.file.name.replace(/\.[^.]+$/,'')+'-compressed.mp3';
+    var diff=Math.round((1-r.blob.size/it.file.size)*100);
+    it.status.textContent=size(it.file.size)+' to '+size(r.blob.size)+', '+(diff>=0?diff+'% smaller':-diff+'% LARGER (choose a lower bitrate)')+', '+r.br+' kbps '+(r.ch===1?'mono':'stereo');
+    var player=el('audio');player.controls=true;player.src=url(it,r.blob);
+    var a=el('a','Download MP3','dl');a.href=player.src;a.download=it.name;
+    it.result.textContent='';it.result.append(player,a,document.createTextNode(' '));
+  }catch(e){
+    it.result.textContent='';
+    it.status.textContent=it.cancel?'Cancelled':(e.message==='decode'?'This file could not be converted.':e.message);
+  }
+  it.bar.hidden=true;current=null;
+}
+$('go').onclick=async function(){
+  var o={br:+$('br').value,mb:+$('mb').value,ch:+$('ch').value,sr:+$('sr').value,a:+$('a').value,b:+$('b').value};
+  if(o.mb<0||o.a<0||o.b<0||(o.b&&o.b<=o.a)){$('msg').textContent='Check the numbers: they must be positive, and trim end must be after trim start.';return;}
+  busy=true;stopAll=false;refresh();$('msg').textContent='Loading compressor';
+  try{
+    var M=await load(),queue=items.slice();
+    for(var i=0;i<queue.length&&!stopAll;i++){
+      if(queue[i].gone)continue;
+      $('msg').textContent='File '+(i+1)+' of '+queue.length;
+      await compress(M,queue[i],o);
+    }
+    $('msg').textContent=stopAll?'Stopped.':'Finished. Check each file below.';
+  }catch(e){$('msg').textContent=e.message;}
+  busy=false;refresh();
+};
+var T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}
+function crc(u){var x=-1;for(var i=0;i<u.length;i++)x=T[(x^u[i])&255]^(x>>>8);return (x^-1)>>>0;}
+$('zip').onclick=async function(){
+  var parts=[],dir=[],off=0,dirLen=0,count=0,used={};
+  for(var it of items.filter(function(i){return i.out;})){
+    var name=it.name,j=2;while(used[name])name=it.name.replace('.mp3','-'+(j++)+'.mp3');used[name]=1;
+    var data=new Uint8Array(await it.out.arrayBuffer()),nm=new TextEncoder().encode(name),sum=crc(data);
+    var h=new DataView(new ArrayBuffer(30)),d=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,33,true);
+    d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,33,true);
+    [[h,14],[d,16]].forEach(function(p){p[0].setUint32(p[1],sum,true);p[0].setUint32(p[1]+4,data.length,true);p[0].setUint32(p[1]+8,data.length,true);p[0].setUint16(p[1]+12,nm.length,true);});
+    d.setUint32(42,off,true);
+    parts.push(h,nm,data);dir.push(d,nm);off+=30+nm.length+data.length;dirLen+=46+nm.length;count++;
+  }
+  var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,count,true);e.setUint16(10,count,true);e.setUint32(12,dirLen,true);e.setUint32(16,off,true);
+  var a=el('a');a.href=URL.createObjectURL(new Blob(parts.concat(dir,[e]),{type:'application/zip'}));a.download='compressed-audio.zip';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},60000);
+};
+function press(k){root.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k);});}
+root.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){$('br').value=b.dataset.k;$('mb').value='';press(b.dataset.k);};});
+root.querySelectorAll('[data-mb]').forEach(function(b){b.onclick=function(){$('mb').value=b.dataset.mb;press('');};});
+$('br').onchange=function(){$('mb').value='';press(this.value);};
+$('mb').oninput=function(){press(this.value?'':$('br').value);};
+$('clear').onclick=function(){items.slice().forEach(drop);$('msg').textContent='';};
+$('pick').onclick=function(){$('file').click();};
+$('file').onchange=function(){add(this.files);this.value='';};
+var zone=$('drop');
+['dragenter','dragover'].forEach(function(n){zone.addEventListener(n,function(e){e.preventDefault();zone.classList.add('over');});});
+['dragleave','drop'].forEach(function(n){zone.addEventListener(n,function(e){e.preventDefault();zone.classList.remove('over');});});
+zone.addEventListener('drop',function(e){add(e.dataTransfer.files);});
+})();
+</script>
